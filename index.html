@@ -4,7 +4,7 @@
 <title>Mercúrio — matéria que não decide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,800&family=Inter:wght@300;500&display=swap">
 <style>
-:root{--bg:#04060b;--fg:#e8edf9;--dim:#8d97b3;--ac:#9db8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#04060b;--fg:#e8edf9;--dim:#8d97b3;--ac:#19e3ff;--blue:#2f6bff;--line:#8d97b330;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04060b}}
 *{margin:0;box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--fg);font:300 clamp(15px,1.3vw,19px)/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;cursor:none}
@@ -16,66 +16,107 @@ h2 .c{display:inline-block;transform:translateY(105%) rotateX(-95deg) scale(.7);
 .in h2 .c{transform:none;opacity:1;filter:none}
 p{max-width:34ch;margin-top:2.2rem;color:var(--dim);opacity:0;transform:translateY(24px);transition:.9s .5s cubic-bezier(.16,1,.3,1)}.in p{opacity:1;transform:none}
 .hud{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto 0;display:flex;justify-content:space-between;padding:22px 7vw;z-index:5;font:500 13px Inter,sans-serif;letter-spacing:.02em;pointer-events:none}
-#bar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:6}
+#bar{position:fixed;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--ac));box-shadow:0 0 12px var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:6}
 #cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px;border:1px solid #fff8;border-radius:50%;z-index:9;pointer-events:none;mix-blend-mode:difference;background:#fff;transition:width .3s,height .3s,margin .3s,background .3s}
 #cur.h{width:84px;height:84px;margin:-42px;background:#fff0}
-button{margin-top:2.4rem;font:500 15px Inter,sans-serif;color:var(--fg);background:#ffffff10;border:1px solid #fff4;border-radius:99px;padding:18px 34px;backdrop-filter:blur(14px);cursor:none;will-change:transform}
-@media(hover:none){body,button{cursor:auto}#cur{display:none}}
-@media(prefers-reduced-motion:reduce){h2 .c,p{transition:none}}
+button{margin:2rem .6rem 0 0;font:500 15px Inter,sans-serif;color:var(--fg);background:#ffffff10;border:1px solid #fff4;border-radius:99px;padding:16px 30px;backdrop-filter:blur(14px);cursor:none;will-change:transform;transition:background .25s,border-color .25s,box-shadow .25s}
+button:hover,button.on{border-color:var(--ac);box-shadow:0 0 24px #19e3ff55;background:#2f6bff40}
+/* painéis de vidro (Laboratório e Sincronia) */
+.gl{width:min(440px,100%);margin-top:2rem;padding:26px 28px;text-align:left;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#28324466,#0a0e1699);backdrop-filter:blur(18px);box-shadow:0 30px 80px #0008,inset 0 1px 0 #ffffff12;opacity:0;transform:translateY(24px);transition:.9s .7s cubic-bezier(.16,1,.3,1)}
+.in .gl{opacity:1;transform:none}.gl button{margin:14px 8px 0 0;padding:11px 20px;font-size:13px}
+label{display:flex;justify-content:space-between;margin:14px 0 4px;font:500 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+label b{color:var(--ac);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:none}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.hs{display:flex;gap:22px;font:500 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}.hs b{color:var(--ac);font-size:19px;margin-left:6px;font-weight:500}
+#arena{position:relative;width:100%;height:280px;margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(circle,#2f6bff22,#04060bcc)}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);pointer-events:none;padding:16px}
+.tg{position:absolute;width:42px;height:42px;margin:-21px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#fff,var(--ac) 40%,var(--blue));box-shadow:0 0 22px var(--ac)}
+.tg i{position:absolute;inset:0;border:2px solid var(--ac);border-radius:50%;animation:rg 1.1s linear forwards}
+@keyframes rg{from{transform:scale(3)}to{transform:scale(1)}}
+@media(hover:none){body,button,input{cursor:auto}#cur{display:none}}
+@media(prefers-reduced-motion:reduce){h2 .c,p,.gl{transition:none}}
 </style></head><body>
 <canvas id="g"></canvas><canvas id="p"></canvas><div id="bar"></div><div id="cur"></div>
 <div class="hud"><span>Mercúrio</span><span id="ix">1 de 5</span></div>
 <main>
 <section class="in"><h2>Mercúrio</h2><p>Metal líquido calculado pixel a pixel na GPU. Mexa o mouse: ele te segue e se deforma.</p></section>
-<section><h2>Estilhaço</h2><p>Dez mil partículas desmontam a forma e se reorganizam em letras.</p></section>
-<section><h2>Órbita</h2><p>A matéria se separa em gotas que giram, se atraem e voltam a se fundir.</p></section>
+<section><h2>Estilhaço</h2><p>Dez mil partículas desmontam a forma e se reorganizam em letras.</p>
+  <div><button id="bx">Estilhaçar</button><button id="bm">Cursor: repelir</button></div></section>
+<section><h2>Órbita</h2><p>A matéria se separa em gotas que giram, se atraem e voltam a se fundir.</p>
+  <div class="gl"><label>Fusão <b id="v1">100</b></label><input id="r1" type="range" min="30" max="200" value="100">
+  <label>Gotas <b id="v2">100</b></label><input id="r2" type="range" min="0" max="200" value="100">
+  <label>Brilho neon <b id="v3">100</b></label><input id="r3" type="range" min="0" max="250" value="100">
+  <label>Velocidade <b id="v4">100</b></label><input id="r4" type="range" min="0" max="300" value="100">
+  <button data-c="0.10,0.89,1.0" class="on"><span class="sw" style="background:#19e3ff"></span>Ciano</button><button data-c="0.18,0.42,1.0"><span class="sw" style="background:#2f6bff"></span>Azul</button><button data-c="0.80,0.85,0.92"><span class="sw" style="background:#cfd8eb"></span>Aço</button></div></section>
 <section><h2>Maré</h2><p>Uma galáxia de pontos em espiral. Clique em qualquer lugar para detoná-la.</p></section>
-<section><h2>Refluxo</h2><p>Tudo volta ao começo, inteiro de novo.</p><button id="mg">Reconstruir</button></section>
+<section><h2>Refluxo</h2><p>Tudo volta ao começo, inteiro de novo. Antes, acerte o tempo dos pulsos.</p>
+  <div class="gl"><div class="hs"><span>Pontos<b id="sc">0</b></span><span>Tempo<b id="tm">20</b></span><span>Combo<b id="cb">x1</b></span><span>Recorde<b id="bs">0</b></span></div>
+  <div id="arena"><div id="msg">Clique no alvo quando o anel encostar nele</div></div><button id="go">Iniciar</button></div>
+  <button id="mg">Reconstruir</button></section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),lerp=(a,b,t)=>a+(b-a)*t,PI=Math.PI;
-let mx=0,my=0,sx=0,sy=0,sm=0,q=1,pls=0,cx=0,cy=0,rx=0,ry=0,fr=0,t0=0;
+let mx=0,my=0,sx=0,sy=0,sm=0,q=1,pls=0,cx=0,cy=0,rx=0,ry=0,fr=0,t0=0,tt=0;
+// estado do Laboratório
+const L={k:1,p:1,g:1,sp:1,rep:1,col:[.10,.89,1.],tgt:[.10,.89,1.]};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=-(e.clientY/innerHeight*2-1);cx=e.clientX;cy=e.clientY});
-addEventListener('pointerdown',()=>pls=1);
+addEventListener('pointerdown',e=>{if(!e.target.closest('.gl'))pls=1});
 const prog=()=>{const h=document.documentElement.scrollHeight-innerHeight;return h>0?scrollY/h:0};
 const kf=(a,x)=>{const n=a.length-1,i=Math.min(n-1,Math.floor(x*n)),f=x*n-i;return a[i]+(a[i+1]-a[i])*f*f*(3-2*f)};
 // tipografia cinética: cada letra vira um span com atraso próprio
 document.querySelectorAll('h2').forEach(h=>{const s=h.textContent;h.setAttribute('aria-label',s);h.innerHTML=[...s].map((c,i)=>`<span class="c" aria-hidden="true" style="--i:${i}">${c}</span>`).join('')});
 const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('in',x.isIntersecting)),{threshold:.4});
 document.querySelectorAll('section').forEach(s=>io.observe(s));
-const cur=$('#cur');document.querySelectorAll('button').forEach(b=>{b.onpointerenter=()=>cur.classList.add('h');b.onpointerleave=()=>{cur.classList.remove('h');b.style.transform=''};
+const cur=$('#cur');
+document.addEventListener('pointerover',e=>cur.classList.toggle('h',!!e.target.closest('button,input')));
+document.querySelectorAll('button:not(.tg):not([data-c])').forEach(b=>{b.onpointerleave=()=>{b.style.transform=''};
 b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.45}px)`}});
 $('#mg').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// ---------- Interações: estilhaço, Laboratório ----------
+$('#bx').onclick=()=>pls=1.8;
+$('#bm').onclick=e=>{L.rep*=-1;e.target.textContent='Cursor: '+(L.rep>0?'repelir':'atrair')};
+[['r1','v1',v=>L.k=v/100],['r2','v2',v=>L.p=v/100],['r3','v3',v=>L.g=v/100],['r4','v4',v=>L.sp=v/100]].forEach(([r,l,f])=>{const el=$('#'+r);el.oninput=()=>{$('#'+l).textContent=el.value;f(+el.value)}});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{L.tgt=b.dataset.c.split(',').map(Number);document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
+// ---------- Sincronia (minigame de timing) ----------
+let run=false,score=0,combo=0,left=20,tk,best=0;try{best=+localStorage.getItem('mercurio-best')||0}catch(e){}$('#bs').textContent=best;
+const ar=$('#arena'),upd=()=>{$('#sc').textContent=score;$('#cb').textContent='x'+Math.min(combo+1,5)};
+function spawn(){if(!run)return;const el=document.createElement('button');el.className='tg';el.style.left=8+Math.random()*84+'%';el.style.top=12+Math.random()*76+'%';el.innerHTML='<i></i>';const t=performance.now();
+el.onclick=()=>{const e=(performance.now()-t)/1100,p=e>.7?100:e>.4?60:30;combo=e>.7?combo+1:e>.4?combo:0;score+=p*Math.min(combo+1,5);pls=Math.max(pls,.35);upd();el.remove()};
+setTimeout(()=>{if(el.isConnected){el.remove();combo=0;upd()}},1100);ar.append(el);setTimeout(spawn,420+Math.random()*380)}
+$('#go').onclick=()=>{if(run)return;run=true;score=0;combo=0;left=20;upd();$('#tm').textContent=left;$('#msg').style.display='none';$('#go').textContent='Em jogo';spawn();
+tk=setInterval(()=>{$('#tm').textContent=--left;if(left<=0){clearInterval(tk);run=false;ar.querySelectorAll('.tg').forEach(x=>x.remove());$('#msg').style.display='grid';$('#msg').textContent='Fim! '+score+' pontos';$('#go').textContent='Jogar de novo';
+if(score>best){best=score;$('#bs').textContent=best;try{localStorage.setItem('mercurio-best',best)}catch(e){}}}},1000)};
 
 // ---------- Camada 1: raymarching de metal líquido (GLSL puro) ----------
 const c=$('#g'),gl=c.getContext('webgl');
-const FS=`precision highp float;uniform vec2 R;uniform float T,S,K,P;uniform vec3 M;
+const FS=`precision highp float;uniform vec2 R;uniform float T,S,K,P,G;uniform vec3 M,Q;
 float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 float map(vec3 p){float d=length(p-M)-.5;d=sm(d,length(p)-.95,K);
 for(int i=0;i<6;i++){float f=float(i),a=T*.35*(1.+f*.17)+f*1.047;
 vec3 q=vec3(cos(a),sin(a*1.3+f)*.7,sin(a)*.6)*(.4+P*2.5);d=sm(d,length(p-q)-(.62-.05*f),K);}return d;}
 vec3 nor(vec3 p){vec2 e=vec2(1,-1)*.0015;return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
 vec3 env(vec3 r){float y=r.y*.5+.5;vec3 c=mix(vec3(.01,.015,.035),vec3(.45,.58,.9),pow(y,3.));
-c+=vec3(1.,.88,.75)*pow(max(dot(r,normalize(vec3(.5,.8,.4))),0.),40.)*3.;
-c+=vec3(.3,.5,1.)*smoothstep(.88,1.,sin(r.x*6.+T*.2)*sin(r.y*5.+S*8.))*.9;
-c+=vec3(1.,.4,.2)*pow(max(dot(r,normalize(vec3(-.7,-.2,.5))),0.),24.)*1.4;return c;}
+c+=vec3(.8,.88,1.)*pow(max(dot(r,normalize(vec3(.5,.8,.4))),0.),40.)*3.;
+c+=Q*smoothstep(.88,1.,sin(r.x*6.+T*.2)*sin(r.y*5.+S*8.))*.9*G;
+c+=Q*pow(max(dot(r,normalize(vec3(-.7,-.2,.5))),0.),24.)*1.4*G;return c;}
 void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro=vec3(0,0,5.5),rd=normalize(vec3(uv,-1.7));
 float t=0.,d;for(int i=0;i<64;i++){d=map(ro+rd*t);if(d<.002||t>12.)break;t+=d;}
-vec3 col=vec3(.012,.016,.03)+vec3(.05,.07,.14)*exp(-3.*length(uv));
+vec3 col=vec3(.012,.016,.03)+vec3(.04,.08,.18)*exp(-3.*length(uv));
 if(t<12.){vec3 p=ro+rd*t,n=nor(p),r=reflect(rd,n);float nv=max(dot(n,-rd),0.),fr=pow(1.-nv,3.);
-vec3 irid=.5+.5*cos(6.2832*(nv*1.2+vec3(0.,.33,.67)+S*.6+T*.03));
-col=env(r)*(.5+.5*fr);col=mix(col,col*irid*1.6,.28);col+=fr*vec3(.25,.35,.6)*.6;}
+vec3 irid=.5+.5*cos(6.2832*(nv*.6+vec3(.55,.65,.78)+S*.15+T*.02));
+col=env(r)*(.5+.5*fr);col=mix(col,col*irid*1.6,.28);col+=fr*Q*.8*G;}
 col+=(fract(sin(dot(gl_FragCoord.xy+T,vec2(12.9898,78.233)))*43758.5453)-.5)*.035;
 col*=1.-.55*dot(uv,uv);col=col/(1.+col);gl_FragColor=vec4(pow(col,vec3(.4545)),1.);}`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
 const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pg);gl.useProgram(pg);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const U={};['R','T','S','K','P','M'].forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+const U={};['R','T','S','K','P','M','G','Q'].forEach(n=>U[n]=gl.getUniformLocation(pg,n));
 
-// ---------- Camada 2: 48 mil partículas morfando entre 4 formas ----------
+// ---------- Camada 2: partículas morfando entre 4 formas ----------
 const N=innerWidth<700?4000:10000,rnd=Math.random;
 const R3=new THREE.WebGLRenderer({canvas:$('#p'),alpha:true});R3.setPixelRatio(Math.min(devicePixelRatio,1.5));
 const scn=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,50);cam.position.z=8;
@@ -92,15 +133,16 @@ const g3=new THREE.BufferGeometry();g3.setAttribute('position',new THREE.BufferA
 [1,2,3].forEach(i=>g3.setAttribute('a'+i,new THREE.BufferAttribute(A[i],3)));
 g3.setAttribute('r',new THREE.BufferAttribute(Float32Array.from({length:N},rnd),1));
 const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-uniforms:{uT:{value:0},uTime:{value:0},uPx:{value:14},uM:{value:new THREE.Vector3()},uH:{value:.55},uP:{value:0}},
-vertexShader:`attribute vec3 a1,a2,a3;attribute float r;uniform float uT,uTime,uPx,uH,uP;uniform vec3 uM;varying vec3 vC;
+uniforms:{uT:{value:0},uTime:{value:0},uPx:{value:14},uM:{value:new THREE.Vector3()},uP:{value:0},uC:{value:new THREE.Vector3(.1,.89,1)},uRep:{value:1}},
+vertexShader:`attribute vec3 a1,a2,a3;attribute float r;uniform float uT,uTime,uPx,uP,uRep;uniform vec3 uM,uC;varying vec3 vC;
 void main(){float w0=max(0.,1.-abs(uT))+max(0.,1.-abs(uT-4.)),w1=max(0.,1.-abs(uT-1.)),w2=max(0.,1.-abs(uT-2.)),w3=max(0.,1.-abs(uT-3.));
 vec3 p=position*w0+a1*w1+a2*w2+a3*w3;float e=max(sin(3.14159*fract(uT)),uP);
 p+=vec3(sin(r*40.+uTime),cos(r*31.+uTime*.7),sin(r*53.))*e*2.8;
 p+=.07*vec3(sin(p.y*3.+uTime+r*6.),sin(p.z*3.+uTime),cos(p.x*3.+uTime));
-vec3 d=p-uM;float l=length(d);p+=normalize(d+1e-4)*exp(-l*l*1.1)*1.2;
+vec3 d=p-uM;float l=length(d);p+=normalize(d+1e-4)*exp(-l*l*1.1)*1.2*uRep;
 vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=uPx*(.8+r*1.6)/-mv.z;gl_Position=projectionMatrix*mv;
-vC=mix(.55+.45*cos(6.2832*(uH+r*.15+vec3(0.,.33,.67))),vec3(1.),.3+e*.3);}`,
+vec3 base=mix(vec3(.18,.42,1.),uC,r);base=mix(base,vec3(.72,.76,.84),step(.85,fract(r*7.)));
+vC=mix(base,vec3(1.),.15+e*.3);}`,
 fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vC,smoothstep(.5,0.,d)*.6);}`});
 scn.add(new THREE.Points(g3,mat));
 
@@ -108,19 +150,19 @@ function size(){const d=Math.min(devicePixelRatio,1.5)*q;c.width=innerWidth*d;c.
 addEventListener('resize',size);size();
 const secs=[...document.querySelectorAll('section')],hs=[...document.querySelectorAll('h2')];
 const hH=Math.tan(25*PI/180)*8;
-function loop(ms){const t=ms*.001;
-const dt=ms-t0;t0=ms;fr=lerp(fr,dt,.05);
+function loop(ms){const dt=ms-t0;t0=ms;fr=lerp(fr,dt,.05);tt+=Math.min(dt,50)*.001*L.sp;const t=tt;
 sm=lerp(sm,prog(),reduce?1:.055);sx=lerp(sx,mx,.08);sy=lerp(sy,my,.08);pls*=.94;
+L.col=L.col.map((v,i)=>lerp(v,L.tgt[i],.08));
 const aspect=innerWidth/innerHeight;
-gl.uniform2f(U.R,c.width,c.height);gl.uniform1f(U.T,t);gl.uniform1f(U.S,sm);
-gl.uniform1f(U.K,kf([.9,.55,.05,.4,1.1],sm));gl.uniform1f(U.P,kf([0,.55,1,.4,0],sm));
+gl.uniform2f(U.R,c.width,c.height);gl.uniform1f(U.T,t);gl.uniform1f(U.S,sm);gl.uniform1f(U.G,L.g);gl.uniform3f(U.Q,...L.col);
+gl.uniform1f(U.K,kf([.9,.55,.05,.4,1.1],sm)*L.k);gl.uniform1f(U.P,kf([0,.55,1,.4,0],sm)*L.p);
 gl.uniform3f(U.M,sx*3.2*aspect*.9,sy*3.2*.9,.4);gl.drawArrays(gl.TRIANGLES,0,3);
-const u=mat.uniforms;u.uT.value=sm*4;u.uTime.value=t;u.uH.value=.55+sm*.7;u.uP.value=pls;u.uM.value.set(sx*hH*aspect,sy*hH,0);
+const u=mat.uniforms;u.uT.value=sm*4;u.uTime.value=t;u.uP.value=pls;u.uRep.value=L.rep;u.uC.value.set(...L.col);u.uM.value.set(sx*hH*aspect,sy*hH,0);
 cam.position.x=sx*.7+Math.sin(sm*5)*.4;cam.position.y=sy*.45;cam.lookAt(0,0,0);R3.render(scn,cam);
 // parallax por camada: cada título desliza em velocidade própria
 secs.forEach((s,i)=>{const r=s.getBoundingClientRect().top/innerHeight;hs[i].style.transform=`translate3d(${r*(i%2?9:-9)}vw,${r*-6}vh,0) skewX(${r*-6}deg)`});
 rx=lerp(rx,cx,.18);ry=lerp(ry,cy,.18);cur.style.transform=`translate(${rx}px,${ry}px)`;
-$('#bar').style.transform=`scaleX(${prog()})`;$('#ix').textContent=Math.round(sm*4)+1+' de 5';
+$('#bar').style.transform=`scaleX(${prog()})`;$('#ix').textContent=Math.round(sm*4)+1+' de 5 · '+Math.round(1000/Math.max(fr,1))+' FPS';
 // otimização adaptativa: se o quadro passa de 24 ms, reduz a resolução do raymarching
 if(++loop.n%90==0){if(fr>24&&q>.5){q-=.15;size()}else if(fr<13&&q<1){q+=.1;size()}}
 requestAnimationFrame(loop)}loop.n=0;requestAnimationFrame(loop);
