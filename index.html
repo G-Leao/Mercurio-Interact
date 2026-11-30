@@ -27,7 +27,7 @@ button{margin-top:2.4rem;font:500 15px Inter,sans-serif;color:var(--fg);backgrou
 <div class="hud"><span>Mercúrio</span><span id="ix">1 de 5</span></div>
 <main>
 <section class="in"><h2>Mercúrio</h2><p>Metal líquido calculado pixel a pixel na GPU. Mexa o mouse: ele te segue e se deforma.</p></section>
-<section><h2>Estilhaço</h2><p>Doze mil partículas desmontam a forma e se reorganizam em letras.</p></section>
+<section><h2>Estilhaço</h2><p>Dez mil partículas desmontam a forma e se reorganizam em letras.</p></section>
 <section><h2>Órbita</h2><p>A matéria se separa em gotas que giram, se atraem e voltam a se fundir.</p></section>
 <section><h2>Maré</h2><p>Uma galáxia de pontos em espiral. Clique em qualquer lugar para detoná-la.</p></section>
 <section><h2>Refluxo</h2><p>Tudo volta ao começo, inteiro de novo.</p><button id="mg">Reconstruir</button></section>
@@ -76,7 +76,7 @@ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const U={};['R','T','S','K','P','M'].forEach(n=>U[n]=gl.getUniformLocation(pg,n));
 
 // ---------- Camada 2: 48 mil partículas morfando entre 4 formas ----------
-const N=innerWidth<700?5000:12000,rnd=Math.random;
+const N=innerWidth<700?4000:10000,rnd=Math.random;
 const R3=new THREE.WebGLRenderer({canvas:$('#p'),alpha:true});R3.setPixelRatio(Math.min(devicePixelRatio,1.5));
 const scn=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,50);cam.position.z=8;
 const A=[0,1,2,3].map(()=>new Float32Array(N*3));
